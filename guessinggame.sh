@@ -6,14 +6,14 @@ count_files() {
 }
 
 # Store the number of files
-number_of_files=$(count_files)
+readonly number_of_files=$(count_files)
 
 # Welcome message
 echo "Welcome to the Guessing Game!"
 echo "How many files are in the current directory?"
 
 # Initial guess
-guess=0
+guess=-1
 
 # Repeat until the correct answer is found
 while [ "$guess" -ne "$number_of_files" ]
@@ -23,7 +23,7 @@ do
 
     if ! [[ "$guess" =~ ^[0-9]+$ ]]; then
         echo "Please enter a valid number."
-        guess=0
+        guess=-1
 
     elif [ "$guess" -lt "$number_of_files" ]; then
         echo "Your guess is too low. Try again!"
